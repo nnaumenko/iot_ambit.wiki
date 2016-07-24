@@ -2,7 +2,7 @@ Note: this project uses [Blynk](http://www.blynk.cc/) for data viewing & archivi
 
 # Installing firmware for ESP8266
 
-* Connect the sensors/buttons/resistors/etc. to ESP-12 according to the included wiring diagram
+* Connect the sensors/buttons/resistors/etc. to ESP-12 according to the [wiring diagram](https://github.com/nnaumenko/room_monitor_esp8266/blob/master/hardware/esp8266_room_monitor.pdf)
 * Connect ESP-12 to UART<->USB adapter (e.g. CP2102)
 * Download [binary file](https://github.com/nnaumenko/room_monitor_esp8266/raw/master/binary/room_monitor_esp8266.bin)
 * Download [NodeMCU-flasher](https://github.com/nodemcu/nodemcu-flasher) ([Win32 version](https://github.com/nodemcu/nodemcu-flasher/raw/master/Win32/Release/ESP8266Flasher.exe) / [Win64 version](https://github.com/nodemcu/nodemcu-flasher/raw/master/Win64/Release/ESP8266Flasher.exe)) or use [any other ESP8266 programming tool](http://www.esp8266.com/wiki/doku.php?id=loading_firmware#prerequisites)
@@ -10,11 +10,10 @@ Note: this project uses [Blynk](http://www.blynk.cc/) for data viewing & archivi
 * Power-up the device
 * Upload binary file into ESP8266 starting with address 0x000000
 * Disconnect GPIO0 from ground (remove Prog jumper JP3 according to [wiring diagram](https://github.com/nnaumenko/room_monitor_esp8266/blob/master/hardware/esp8266_room_monitor.pdf))
-* Open serial port terminal (such as Putty) and make sure serial and set baud rate to 9600
 * Connect GPIO12 to ground (hold Config Button according to [wiring diagram](https://github.com/nnaumenko/room_monitor_esp8266/blob/master/hardware/esp8266_room_monitor.pdf))
 * Power-down then power-up the device
 * GPIO2 (Fault LED according to [wiring diagram](https://github.com/nnaumenko/room_monitor_esp8266/blob/master/hardware/esp8266_room_monitor.pdf)) is blinking; you may disconnect GPIO12 from ground (or release Hold Button)
-* Device information, including access point name, password and IP address is printed on the serial port terminal
+* Open WiFi Access Point will be created by the device; connect to this wireless network and enter 192.168.4.1 in the web browser
 
 # Alternatively: compile project and install firmware with Arduino IDE
 
@@ -29,11 +28,11 @@ Note: this project uses [Blynk](http://www.blynk.cc/) for data viewing & archivi
 * Open Serial Monitor in Arduino IDE
 * Power-down then power-up the device
 * GPIO2 (Fault LED according to [wiring diagram](https://github.com/nnaumenko/room_monitor_esp8266/blob/master/hardware/esp8266_room_monitor.pdf)) is blinking; you may disconnect GPIO12 from ground (or release Hold Button)
-* Device information, including access point name, password and IP address is printed in Serial Monitor window
+* Device information, including access point name, password (if enabled) and IP address is printed in Serial Monitor window
+* Connect to the wireless network created by the device and enter device IP address in the web browser
 
 # Configuring
 
-* Connect to the wireless network created by the device and enter device IP address in the web browser
 * Enter SSID, password and [Blynk auth token](http://docs.blynk.cc/#getting-started-getting-started-with-the-blynk-app-4-auth-token) in web interface, and press Save Settings button
 * Enter MG811 calibration data and filtering parameters, and press Save Settings button.
 * Optionally: if you prefer sensor data not to be sent to serial port (serial port activity causes LED installed on some ESP modules blink periodicall, which can be annoying), set Data Values Serial Output parameter to Disabled
